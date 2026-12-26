@@ -1,9 +1,16 @@
 @import 'tailwindcss';
 
-/* Design tokens in the shadcn/ui convention (neutral palette). Components use the
-   semantic names (bg-background, text-muted-foreground, border-input, ...). */
+/* Design tokens in the shadcn/ui convention: navy ink on cool white, one yellow accent.
+   Components use the semantic names (bg-background, text-muted-foreground, border-input, ...).
+   Printed pages always use the light values. */
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark {
+  @media not print {
+    &:is(.dark *) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -24,6 +31,27 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-canvas: var(--canvas);
+  --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-chart: var(--chart);
+  --color-chart-soft: var(--chart-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-neutral: var(--neutral);
+  --color-neutral-foreground: var(--neutral-foreground);
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -31,46 +59,90 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  color-scheme: light;
+  --radius: 0.5rem;
+  --canvas: #f3f6fb;
+  --background: #ffffff;
+  --foreground: #14213d;
+  --card: #ffffff;
+  --card-foreground: #14213d;
+  --popover: #ffffff;
+  --popover-foreground: #14213d;
+  --primary: #1b2f5b;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edf6;
+  --secondary-foreground: #1b2f5b;
+  --muted: #eef2f8;
+  --muted-foreground: #535f78;
+  --accent: #e8edf6;
+  --accent-foreground: #14213d;
+  --destructive: #b3261e;
+  --border: #d9e0ec;
+  --input: #bcc7da;
+  --ring: #2f5fb3;
+  --brand: #1f4a94;
+  --highlight: #f5b829;
+  --highlight-foreground: #14213d;
+  --sidebar: #14244a;
+  --sidebar-foreground: #f4f7fd;
+  --sidebar-muted: #b4c1dc;
+  --sidebar-accent: #22366a;
+  --chart: #2f5fb3;
+  --chart-soft: #a9c0e8;
+  --success: #e0f3e8;
+  --success-foreground: #12643a;
+  --warning: #fdefc8;
+  --warning-foreground: #734800;
+  --info: #e1ebfb;
+  --info-foreground: #1f4a94;
+  --danger: #fbe6e4;
+  --danger-foreground: #99201a;
+  --neutral: #e8ecf3;
+  --neutral-foreground: #434e66;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+@media not print {
+  .dark {
+    color-scheme: dark;
+    --canvas: #0d1526;
+    --background: #111c33;
+    --foreground: #e9eef8;
+    --card: #15223d;
+    --card-foreground: #e9eef8;
+    --popover: #15223d;
+    --popover-foreground: #e9eef8;
+    --primary: #f5b829;
+    --primary-foreground: #14213d;
+    --secondary: #22345a;
+    --secondary-foreground: #e9eef8;
+    --muted: #1b2a49;
+    --muted-foreground: #a7b4cf;
+    --accent: #22345a;
+    --accent-foreground: #e9eef8;
+    --destructive: #ff9b93;
+    --border: #2a3b60;
+    --input: #465a85;
+    --ring: #8fb2f3;
+    --brand: #9dbcf5;
+    --highlight: #f5b829;
+    --highlight-foreground: #14213d;
+    --sidebar: #0a1120;
+    --sidebar-foreground: #f4f7fd;
+    --sidebar-muted: #a7b4cf;
+    --sidebar-accent: #1b2a49;
+    --chart: #7ea6ef;
+    --chart-soft: #3f5f9c;
+    --success: #143a2a;
+    --success-foreground: #8fdcb0;
+    --warning: #44340c;
+    --warning-foreground: #f7d376;
+    --info: #1c3565;
+    --info-foreground: #b3cdfa;
+    --danger: #4a1f22;
+    --danger-foreground: #ffb4ae;
+    --neutral: #273655;
+    --neutral-foreground: #c5cfe3;
+  }
 }
 
 @layer base {
@@ -79,5 +151,26 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+  h1 {
+    @apply tracking-tight text-balance;
+  }
+  /* Grid items may shrink below their content, so a wide table scrolls inside its frame, not the page. */
+  main :where(.grid) > * {
+    min-width: 0;
+  }
+  /* Figures in tables and totals line up digit under digit. */
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

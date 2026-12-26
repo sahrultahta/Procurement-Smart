@@ -9,13 +9,20 @@ const LABELS: Record<RfqStatus, string> = {
   cancelled: 'Cancelled',
 };
 
+const VARIANTS = {
+  draft: 'neutral',
+  issued: 'info',
+  closed: 'warning',
+  awarded: 'success',
+  cancelled: 'danger',
+} as const satisfies Record<RfqStatus, string>;
+
 export function rfqStatusLabel(status: RfqStatus): string {
   return LABELS[status];
 }
 
 export function RfqStatusBadge({ status }: { status: RfqStatus }) {
-  const variant = status === 'awarded' ? 'secondary' : status === 'cancelled' ? 'destructive' : 'outline';
-  return <Badge variant={variant}>{LABELS[status]}</Badge>;
+  return <Badge variant={VARIANTS[status]}>{LABELS[status]}</Badge>;
 }
 
 const QUOTATION_LABELS: Record<QuotationStatus, string> = {

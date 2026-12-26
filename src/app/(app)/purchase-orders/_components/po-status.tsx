@@ -13,13 +13,24 @@ const LABELS: Record<PurchaseOrderStatus, string> = {
   cancelled: 'Cancelled',
 };
 
+const VARIANTS = {
+  draft: 'neutral',
+  pending_approval: 'warning',
+  approved: 'success',
+  issued: 'info',
+  partially_received: 'info',
+  received: 'success',
+  closed: 'neutral',
+  rejected: 'danger',
+  cancelled: 'danger',
+} as const satisfies Record<PurchaseOrderStatus, string>;
+
 export function poStatusLabel(status: PurchaseOrderStatus): string {
   return LABELS[status];
 }
 
 export function PoStatusBadge({ status }: { status: PurchaseOrderStatus }) {
-  const variant = status === 'approved' || status === 'issued' || status === 'received' ? 'secondary' : status === 'rejected' || status === 'cancelled' ? 'destructive' : 'outline';
-  return <Badge variant={variant}>{LABELS[status]}</Badge>;
+  return <Badge variant={VARIANTS[status]}>{LABELS[status]}</Badge>;
 }
 
 /** Why approval was needed (PO-T03), in words; amounts are formatted by the caller. */

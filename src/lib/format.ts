@@ -42,3 +42,13 @@ export function formatAmount(value: string, scale: number): string {
     value as Intl.StringNumericLiteral,
   );
 }
+
+/** A short amount for charts, e.g. $12.4K. The exact one is always nearby (label, table, or report). */
+export function formatCompactMoney(value: string, currency: string): string {
+  return new Intl.NumberFormat('en', { style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1 }).format(value as Intl.StringNumericLiteral);
+}
+
+/** A month (YYYY-MM), e.g. "Dec" or "December". */
+export function formatMonth(month: string, style: 'short' | 'long' = 'short'): string {
+  return new Intl.DateTimeFormat('en', { month: style, timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
+}

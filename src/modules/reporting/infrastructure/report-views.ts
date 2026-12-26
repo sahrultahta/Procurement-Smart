@@ -234,3 +234,37 @@ export async function readSplitCandidates(db: Db, from: string, to: string): Pro
         ORDER BY approved_on, number`,
   );
 }
+
+/** Issued spend per calendar month (org dates) in one currency; months without spend are absent. */
+export async function readSpendByMonth(db: Db, currencyCode: string, from: string, to: string): Promise<{ month: string; poCount: number; total: string }[]> {
+  return rows(
+    db,
+    sql`SELECT to_char(spend_on, 'YYYY-MM') AS month, count(DISTINCT purchase_order_id)::int AS "poCount", sum(amount)::text AS total
+        FROM report_spend_issued
+        WHERE currency_code = ${currencyCode} AND spend_on BETWEEN ${from}::date AND ${to}::date
+        GROUP BY 1
+        ORDER BY 1`,
+  );
+}
+
+/** Approved orders the buyer has not issued yet. */
+export async function readOrdersToIssue(db: Db, currencyCode: string): Promise<{ count: number; amount: string }> {
+  const [row] = await rows<{ count: number; amount: string }>(
+    db,
+    sql`SELECT count(*)::int AS count, coalesce(sum(total), 0)::text AS amount
+        FROM report_split_candidates
+        WHERE status = 'approved' AND currency_code = ${currencyCode}`,
+  );
+  return row ?? { count: 0, amount: '0' };
+}
+
+/** Value received between two org dates, reversals subtracted; `count` leaves the reversals out. */
+export async function readReceivedValue(db: Db, currencyCode: string, from: string, to: string): Promise<{ count: number; amount: string }> {
+  const [row] = await rows<{ count: number; amount: string }>(
+    db,
+    sql`SELECT count(DISTINCT goods_receipt_id) FILTER (WHERE amount >= 0)::int AS count, coalesce(sum(amount), 0)::text AS amount
+        FROM report_spend_received
+        WHERE currency_code = ${currencyCode} AND spend_on BETWEEN ${from}::date AND ${to}::date`,
+  );
+  return row ?? { count: 0, amount: '0' };
+}

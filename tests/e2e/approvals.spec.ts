@@ -63,7 +63,7 @@ test.describe('P5b-AC13 / P5-AC11: the golden path', () => {
     // Bayu finds it in his inbox and approves step 1.
     const bayu = await personaPage(browser, 'bayu.approver', 191);
     const bayuCsp = watchCspViolations(bayu);
-    await bayu.getByRole('link', { name: 'Approvals' }).click();
+    await bayu.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Approvals' }).click();
     const row = bayu.getByRole('table', { name: 'Waiting for your decision' }).getByRole('row', { name: new RegExp(title) });
     await expect(row).toContainText('1 of 2: Approver for OPS');
     await expect(row).toContainText('$1,200.00');
@@ -162,7 +162,7 @@ test.describe('P5b-AC13: return, resubmit, withdraw', () => {
 
   test('approval pages: one h1, labeled controls; roles without approvals see no inbox', async ({ browser }) => {
     const rina = await personaPage(browser, 'rina.requester', 196);
-    await expect(rina.getByRole('link', { name: 'Approvals' })).toHaveCount(0);
+    await expect(rina.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Approvals' })).toHaveCount(0);
     await rina.goto('/approvals');
     await expect(rina.getByRole('heading', { name: 'Access denied' })).toBeVisible();
     const url = await submitRequisition(rina, `Whiteboard markers ${run}`, '10', '60');

@@ -1,4 +1,14 @@
 export { AUDIT_ENTITY_TYPES, AUDIT_EVENT_KEYS, auditFilterOptions, searchAudit, type AuditChangeDto, type AuditEventDto } from './application/audit-search';
+export {
+  OVERVIEW_KEYS,
+  OVERVIEW_LOOKBACK_DAYS,
+  reportOverview,
+  type OverdueOrderDto,
+  type OverviewDto,
+  type OverviewMonthDto,
+  type OverviewSpendDto,
+  type StageDto,
+} from './application/overview';
 export { MAX_RANGE_DAYS } from './application/report-input';
 export { REPORT_NAMES, exportReport, type ReportExportDto, type ReportName } from './application/report-export';
 export {
@@ -32,6 +42,7 @@ export {
   type SpendRowDto,
   type SplitPurchasesReportDto,
 } from './application/reports';
+export { daysBefore, monthOf, monthsEndingWith, sameDayLastMonth } from './domain/calendar';
 export { CSV_BOM, textCell, toCsv, type CsvCell, type CsvColumn } from './domain/csv';
 export { SPLIT_THRESHOLDS, findSplitGroups, type SplitCandidate, type SplitGroup, type SplitThreshold } from './domain/split-purchases';
 export { hoursOf, percentile } from './domain/statistics';

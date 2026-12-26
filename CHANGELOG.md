@@ -7,10 +7,17 @@ All notable changes to ProcureFlow. The format follows [Keep a Changelog](https:
 ### Added
 
 - Deployment on Vercel with Neon PostgreSQL: the build skips the standalone server on Vercel, `DATABASE_POOL_MAX` sizes the connection pool, and docs/deployment.md has a "Vercel with Neon" section. A demo with fictional data is live.
+- **Dashboard**: where purchases stand, issued spend per month, late deliveries, top suppliers and departments for `report.view`; a list of what each person can act on for everyone ([report](docs/reports/dashboard.md)).
+- Light and dark theme, a sidebar with a phone menu, status colours, and new sign-in pages.
+- `npm run demo:db` and `npm run demo:start`: a local demo database with six months of fictional purchases.
 
 ### Changed
 
 - The repository is on GitHub (private), and continuous integration has run: the first run was green, as reported by the maintainer. This resolves the CI limitation listed under 0.1.0.
+
+### Security
+
+- Updated next to 16.4.6, better-auth to 1.7.30, vite to 8.4.4, and transitive packages (cross-spawn, semver, minimatch), which had published vulnerabilities.
 
 ## [0.1.0] - 2026-10-30
 

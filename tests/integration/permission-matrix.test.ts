@@ -109,6 +109,7 @@ const EXPECTED: Record<string, readonly Caller[]> = {
   // report.view (procurement, finance, auditor).
   'audit.search': ['auditor', 'admin'],
   'audit.filterOptions': ['auditor', 'admin'],
+  'report.overview': ['procurement', 'finance', 'auditor'],
   'report.spendBySupplier': ['procurement', 'finance', 'auditor'],
   'report.spendByDepartment': ['procurement', 'finance', 'auditor'],
   'report.requisitionCycleTime': ['procurement', 'finance', 'auditor'],

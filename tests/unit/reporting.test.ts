@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { daysBefore, monthOf, monthsEndingWith, sameDayLastMonth } from '@/modules/reporting/domain/calendar';
 import { CSV_BOM, number, text, textCell, toCsv } from '@/modules/reporting/domain/csv';
 import { findSplitGroups, type SplitCandidate } from '@/modules/reporting/domain/split-purchases';
 import { hoursOf, percentile } from '@/modules/reporting/domain/statistics';
@@ -74,6 +75,23 @@ describe('percentile and hours', () => {
     expect(hoursOf(dec('142080'))).toBe('39.47');
     expect(hoursOf(dec('18'))).toBe('0.01'); // 0.005 h rounds up
     expect(hoursOf(dec('0'))).toBe('0.00');
+  });
+});
+
+describe('overview calendar', () => {
+  it('lists months across a year end', () => {
+    expect(monthsEndingWith('2026-02-10', 4)).toEqual(['2025-11', '2025-12', '2026-01', '2026-02']);
+    expect(monthOf('2026-01-31', -1)).toBe('2025-12');
+  });
+  it('compares with the same day last month, or the last day of a shorter month', () => {
+    expect(sameDayLastMonth('2025-04-10')).toBe('2025-03-10');
+    expect(sameDayLastMonth('2025-03-31')).toBe('2025-02-28');
+    expect(sameDayLastMonth('2024-03-31')).toBe('2024-02-29');
+    expect(sameDayLastMonth('2026-01-31')).toBe('2025-12-31');
+  });
+  it('counts days back over month ends and refuses anything but a date', () => {
+    expect(daysBefore('2025-04-10', 90)).toBe('2025-01-10');
+    expect(() => monthOf('April')).toThrow(/YYYY-MM-DD/);
   });
 });
 

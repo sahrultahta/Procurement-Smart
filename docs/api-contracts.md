@@ -199,6 +199,7 @@ Queries: `receipt.list`, `receipt.get`.
 | --- | --- | --- | --- |
 | `audit.search` | `audit.read` | entityType?, entityId?, actorUserId?, action?, from?, to?, cursor?, limit? (1–100, 50) | events, newest first, + `nextCursor` |
 | `audit.filterOptions` | `audit.read` | (none) | the record types and the people to filter by |
+| `report.overview` | `report.view` | months? (2–12, 6) | the dashboard: issued spend per month, this month against the same days of the last one, the four stages (count, amount), overdue orders, longest open approval, median cycle time, top suppliers and departments, possible split purchases + `asOf`; in the organization's currency |
 | `report.spendBySupplier` | `report.view` | from, to, basis `issued\|received` (default `issued`) | rows {id, code, name, currency, poCount, total} + totals per currency + `asOf` |
 | `report.spendByDepartment` | `report.view` | from, to, basis | as above, per department |
 | `report.requisitionCycleTime` | `report.view` | from, to, departmentId? | count, medianHours, p90Hours, the requisitions with their hours, the departments (for the filter) + `asOf` |

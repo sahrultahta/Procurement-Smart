@@ -12,6 +12,7 @@ import {
   CYCLE_ROW_KEYS,
   OPEN_ORDERS_REPORT_KEYS,
   OPEN_ORDER_KEYS,
+  OVERVIEW_KEYS,
   SPEND_REPORT_KEYS,
   SPEND_ROW_KEYS,
   SPLIT_GROUP_KEYS,
@@ -21,6 +22,7 @@ import {
   exportReport,
   openPurchaseOrders,
   potentialSplitPurchases,
+  reportOverview,
   requisitionCycleTime,
   searchAudit,
   spendByDepartment,
@@ -378,6 +380,73 @@ describe('P9-AC3: spend reports match the hand-computed figures', () => {
       '303.03',
       '110.94',
     ]);
+  });
+});
+
+describe('dashboard overview matches the hand-computed figures', () => {
+  it('months, comparison to the same day, stages, and rankings', async () => {
+    // Today is 10 April 2025 in Jakarta.
+    const o = data(await report(u.sari, reportOverview, { months: 3 }));
+    expect(Object.keys(o).sort()).toEqual([...OVERVIEW_KEYS].sort());
+    expect([o.asOf, o.today, o.from, o.currencyCode, o.currencyScale]).toEqual([NOW, '2025-04-10', '2025-02-01', currency, 2]);
+    expect(o.months).toEqual([
+      { month: '2025-02', poCount: 1, total: '220.00' }, // F
+      { month: '2025-03', poCount: 2, total: '856.05' }, // A + B; D was cancelled
+      { month: '2025-04', poCount: 1, total: '110.94' }, // C, 1 April in Jakarta
+    ]);
+    // 1 to 10 March holds only A (issued 10 March).
+    expect([o.monthToDate, o.previousToDate]).toEqual(['110.94', '616.05']);
+    expect(o.stages).toEqual({
+      pendingApproval: { count: 2, amount: '111.00' }, // H 80.00 + I 31.00
+      toIssue: { count: 2, amount: '433.00' }, // E 100.00 + J 333.00
+      onOrder: { count: 2, amount: '314.00' }, // A 74.00 + B 240.00
+      receivedThisMonth: { count: 3, amount: '464.48' }, // A2 303.03 − 303.03 (reversed) + A3 353.54 + C1 110.94
+    });
+    expect(o.oldestApprovalDays).toBe(9);
+    // 1, 3, 5.333…, 12, 24, 30, 34, 48 hours since 10 January.
+    expect([o.cycleCount, o.medianCycleHours]).toEqual([8, '18.00']);
+    expect([o.overdueCount, o.overdueOrders]).toEqual([0, []]); // no order has an expected date
+    expect(o.suppliers.map((row) => [row.name, row.poCount, row.total])).toEqual([
+      ['Example Office Supplies Ltd', 2, '856.05'],
+      ['Sample Industrial Parts Co.', 2, '330.94'],
+    ]);
+    expect(o.departments.map((row) => [row.name, row.total])).toEqual([
+      ['Operations', '1076.05'],
+      ['Administration', '110.94'],
+    ]);
+    const split = data(await report(u.sari, potentialSplitPurchases, { from: '2025-01-10', to: '2025-04-10' }));
+    expect(o.splitGroupCount).toBe(split.groups.length);
+  });
+
+  it('counts an order overdue from the day after its expected date', async () => {
+    // As the owner, with the guard triggers off (an issued order never changes otherwise).
+    const expected = async (date: string | null) => {
+      const client = await t.pool.connect();
+      try {
+        await client.query('ALTER TABLE purchase_orders DISABLE TRIGGER USER');
+        await client.query('UPDATE purchase_orders SET expected_delivery_date = $2 WHERE id = $1', [f.B.purchaseOrderId, date]);
+      } finally {
+        await client.query('ALTER TABLE purchase_orders ENABLE TRIGGER USER');
+        client.release();
+      }
+    };
+    try {
+      await expected('2025-04-10');
+      expect(data(await report(u.sari, reportOverview, {})).overdueCount).toBe(0);
+      await expected('2025-04-09');
+      const o = data(await report(u.sari, reportOverview, {}));
+      expect(o.overdueCount).toBe(1);
+      expect(o.overdueOrders).toEqual([
+        { purchaseOrderId: f.B.purchaseOrderId, number: f.B.number, supplierName: 'Example Office Supplies Ltd', expectedDeliveryDate: '2025-04-09', outstandingAmount: '240.00' },
+      ]);
+    } finally {
+      await expected(null);
+    }
+  });
+
+  it('is for report.view only, and refuses more than 12 months', async () => {
+    expect(code(await report(u.rina, reportOverview, {}))).toBe('FORBIDDEN');
+    expect((await report(u.sari, reportOverview, { months: 13 })).ok).toBe(false);
   });
 });
 

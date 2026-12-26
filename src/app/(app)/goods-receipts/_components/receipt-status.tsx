@@ -16,7 +16,7 @@ export function receiptKindLabel(kind: GoodsReceiptKind): string {
 }
 
 export function ReceiptStatusBadge({ status }: { status: GoodsReceiptStatus }) {
-  return <Badge variant={status === 'posted' ? 'secondary' : status === 'cancelled' ? 'destructive' : 'outline'}>{LABELS[status]}</Badge>;
+  return <Badge variant={status === 'posted' ? 'success' : status === 'cancelled' ? 'danger' : 'neutral'}>{LABELS[status]}</Badge>;
 }
 
 export const RECEIPT_NOTICES = {

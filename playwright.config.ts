@@ -30,6 +30,8 @@ export default defineConfig({
   globalSetup: './tests/e2e/global-setup.ts',
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
+  // More browsers at once on a desktop push the longest scenarios past the 30-second limit.
+  ...(isCI ? {} : { workers: 3 }),
   reporter: isCI ? 'github' : 'list',
   use: {
     baseURL,

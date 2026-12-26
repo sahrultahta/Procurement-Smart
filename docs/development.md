@@ -86,6 +86,8 @@ For a real installation, create only the first administrator: `npm run bootstrap
 | `npm run db:app-role` | Create or update `procureflow_app` outside the local cluster |
 | `npm run env:local` | Add missing auth settings to `.env` (never overwrites; backs up first) |
 | `npm run seed` | Fictional demo data (see above) |
+| `npm run demo:db` | Drop and recreate the local database `procureflow_demo` with six months of fictional purchases. The development database is not touched. Passwords: `.local/demo-credentials.json` |
+| `npm run demo:start` | Run the last `npm run build` on that database, at http://127.0.0.1:3200 |
 | `npm run bootstrap-admin -- --email … --name …` | First administrator plus a one-time password link |
 | `npm run audit:export -- --out <file>` / `npm run audit:verify -- --file <file>` | Hash-chained audit export and its check (docs/operations.md) |
 | `npm run db:checksums` | Row count and checksum per table, to compare a restored database |

@@ -25,6 +25,8 @@
     "env:local": "node scripts/env-local.ts",
     "bootstrap-admin": "tsx --conditions=react-server scripts/bootstrap-admin.ts",
     "seed": "tsx --conditions=react-server scripts/seed.ts",
+    "demo:db": "node scripts/demo-db.ts",
+    "demo:start": "node scripts/demo-db.ts start",
     "audit:export": "tsx --conditions=react-server scripts/audit-export.ts",
     "audit:verify": "tsx --conditions=react-server scripts/audit-verify.ts",
     "db:checksums": "node scripts/db-checksums.ts",
@@ -32,12 +34,12 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "better-auth": "1.7.7",
+    "better-auth": "1.7.30",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "decimal.js": "10.6.0",
     "drizzle-orm": "0.45.4",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "pg": "8.23.1",
     "radix-ui": "1.8.1",
     "react": "19.3.0",
@@ -54,15 +56,15 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.0.3",
-    "auth": "1.7.7",
+    "auth": "1.7.30",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "fast-check": "4.10.2",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "vite": "8.3.4",
+    "vite": "8.4.4",
     "vitest": "5.0.3"
   }
 }

@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { getRequestContext } from '@/server/request-context';
+import { AdminTabs } from './_components/admin-tabs';
 
 /**
  * Administration area. Hiding it from non-admins is a usability measure only: every
@@ -23,28 +23,13 @@ export default async function AdminLayout({ children }: { children: ReactNode })
 
   return (
     <div className="grid gap-6">
-      <nav aria-label="Administration" className="flex gap-4 border-b pb-2 text-sm">
-        {canManageUsers ? (
-          <Link href="/admin/users" className="text-muted-foreground hover:text-foreground">
-            Users
-          </Link>
-        ) : null}
-        {canManageSettings ? (
-          <Link href="/admin/departments" className="text-muted-foreground hover:text-foreground">
-            Departments
-          </Link>
-        ) : null}
-        {canManageSettings ? (
-          <Link href="/admin/settings" className="text-muted-foreground hover:text-foreground">
-            Settings
-          </Link>
-        ) : null}
-        {canManagePolicies ? (
-          <Link href="/admin/approval-policy" className="text-muted-foreground hover:text-foreground">
-            Approval policy
-          </Link>
-        ) : null}
-      </nav>
+      <AdminTabs
+        tabs={[
+          ...(canManageUsers ? [{ href: '/admin/users', label: 'Users' }] : []),
+          ...(canManageSettings ? [{ href: '/admin/departments', label: 'Departments' }, { href: '/admin/settings', label: 'Settings' }] : []),
+          ...(canManagePolicies ? [{ href: '/admin/approval-policy', label: 'Approval policy' }] : []),
+        ]}
+      />
       {children}
     </div>
   );

@@ -2,6 +2,8 @@
 
 An open-source procurement workflow system: suppliers, purchase requisitions with multi-step approvals, quotations, purchase orders, goods receipts, an append-only audit trail, and reporting.
 
+![The dashboard as finance sees it, with fictional data](docs/images/dashboard.png)
+
 ## Status
 
 **Version 0.1.0** ([CHANGELOG](CHANGELOG.md)): all ten planned phases are done. What works:
@@ -19,10 +21,19 @@ An open-source procurement workflow system: suppliers, purchase requisitions wit
 - goods receipts: receivers record what arrived against an issued order (date, delivery note, quantity per line) and post it, which updates the order's received quantities and status (partially received, received); never more than ordered plus a configurable tolerance, also when two receipts are posted at once (the whole receipt is refused, naming the lines); whoever created the order cannot receive against it; a posted receipt is never changed, only reversed once by a separate reversal document;
 - an append-only audit trail: every document shows its own history, and auditors and admins search all of it (by record, person, action, and date);
 - reports for procurement, finance, and auditors, read live from the data and downloadable as CSV: spend by supplier and by department (as issued or as received), requisition cycle time (median and 90th percentile), approval aging, open purchase orders, and potential split purchases;
+- a dashboard per role: finance, procurement, and auditors see where purchases stand, spend per month, and late deliveries, live from the data; everyone sees what they can act on; light and dark theme, and a phone layout;
 - operations: a standalone production build, a tamper-evident (hash-chained) audit export with verification against the database, restore checks by per-table checksums, and maintenance commands;
 - decimal-safe money calculations.
 
 To install it, follow [docs/deployment.md](docs/deployment.md); to run it, [docs/operations.md](docs/operations.md) (backups, restore drills, audit archives, maintenance, incidents). Work happened in gated phases, and each phase ended with a report of exactly what was run and what passed (`docs/reports/`). Local setup is described in [docs/development.md](docs/development.md).
+
+## See it with data
+
+`npm run demo:db` fills a separate local database with six months of fictional purchases, and `npm run demo:start` runs the build on it (see [docs/development.md](docs/development.md)).
+
+| Sign in | Dark theme | Phone |
+| --- | --- | --- |
+| ![Sign-in page](docs/images/sign-in.png) | ![Dashboard in the dark theme](docs/images/dashboard-dark.png) | ![Dashboard on a phone](docs/images/dashboard-phone.png) |
 
 ## Design documents
 

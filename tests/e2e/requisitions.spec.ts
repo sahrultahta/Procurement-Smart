@@ -61,7 +61,7 @@ test.describe('P5a-AC10: a requester drafts, edits, and cancels a requisition', 
     const csp = watchCspViolations(rina);
     const title = `Office supplies ${run}`;
 
-    await rina.getByRole('link', { name: 'Requisitions' }).click();
+    await rina.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Requisitions' }).click();
     await rina.getByRole('link', { name: 'New requisition' }).click();
     await rina.getByLabel('Title').fill(title);
     await rina.getByLabel('Needed by').fill('2030-06-30');
@@ -116,7 +116,7 @@ test.describe('P5a-AC10: a requester drafts, edits, and cancels a requisition', 
 
   test('a receiver has no requisitions, and an unknown id is simply not found', async ({ browser }) => {
     const agus = await personaPage(browser, 'agus.receiver', 170);
-    await expect(agus.getByRole('link', { name: 'Requisitions' })).toHaveCount(0);
+    await expect(agus.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Requisitions' })).toHaveCount(0);
     await agus.goto('/requisitions');
     await expect(agus.getByRole('heading', { name: 'Access denied' })).toBeVisible();
     await agus.context().close();

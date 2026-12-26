@@ -269,9 +269,9 @@ Agreed with the maintainer on 2026-10-31, in this order:
 1. **Done 2026-10-31. GitHub:** private remote, CI run (D5).
 2. **Done 2026-10-31. Vercel + Neon demo (D7):** live with fictional data at https://procurement-smart.vercel.app; a demo sign-in was confirmed by the maintainer (moved ahead of the manual test at the maintainer's choice).
 3. **Manual test** by the maintainer, online: one full purchase through the demo accounts.
-4. **v0.1.1:** fixes from that test, and the open review items of Phases 8 to 10.
-5. **v0.2.0: Dashboard.** It was in the original brief and was not built; the home page shows only the user's access. Real figures per role.
-6. **Portfolio:** screenshots, README summary, demo video.
+4. **v0.1.1:** fixes from that test, and the open review items of Phases 8 to 10. Security updates done 2026-12-26.
+5. **v0.2.0: Dashboard.** It was in the original brief and was not built; the home page shows only the user's access. Real figures per role. **Built 2026-12-26** ([report](reports/dashboard.md)), not released.
+6. **Portfolio:** screenshots and README summary done 2026-12-26; the demo video is open.
 
 ## Optional later phases (not scheduled)
 

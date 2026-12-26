@@ -12,13 +12,22 @@ const LABELS: Record<RequisitionStatus, string> = {
   closed: 'Closed',
 };
 
+const VARIANTS = {
+  draft: 'neutral',
+  pending_approval: 'warning',
+  returned: 'warning',
+  approved: 'success',
+  rejected: 'danger',
+  cancelled: 'danger',
+  closed: 'neutral',
+} as const satisfies Record<RequisitionStatus, string>;
+
 export function requisitionStatusLabel(status: RequisitionStatus): string {
   return LABELS[status];
 }
 
 export function RequisitionStatusBadge({ status }: { status: RequisitionStatus }) {
-  const variant = status === 'approved' ? 'secondary' : status === 'rejected' || status === 'cancelled' ? 'destructive' : 'outline';
-  return <Badge variant={variant}>{LABELS[status]}</Badge>;
+  return <Badge variant={VARIANTS[status]}>{LABELS[status]}</Badge>;
 }
 
 const STEP_LABELS: Record<StepStatus, string> = {
